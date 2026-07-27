@@ -1,0 +1,13 @@
+BANKING LOAN POLICY DOCUMENT — Version 1.0
+Section 1: Home Loans
+Home loan eligibility requires a minimum credit score of 700.
+Applicants must have stable employment for at least 2 years.
+Debt-to-income ratio must remain below 40 percent.
+Maximum home loan tenure is 30 years for salaried customers.
+Early foreclosure charges are 2 percent of outstanding principal.
+Interest rates are subject to periodic review by the credit committee.
+Section 2: Personal Loans
+Personal loans require a credit score of 650 and minimum income of 25000 USD.
+Maximum personal loan amount is 5 times monthly net salary.
+Personal loan tenure ranges from 12 to 60 months.
+Processing fee is 1.5 percent of the sanctioned amount.

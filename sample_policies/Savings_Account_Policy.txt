@@ -1,0 +1,9 @@
+SAVINGS ACCOUNT POLICY — Version 1.0
+Eligibility: Residents aged 18 years or older with valid KYC.
+Minimum balance for regular savings accounts is 1000 USD.
+Accounts below minimum balance attract a monthly fee of 5 USD.
+Interest is credited quarterly at the prevailing savings rate.
+Maximum free ATM withdrawals per month: 5 (own bank) and 3 (other banks).
+Dormant accounts with no activity for 24 months may be frozen pending KYC refresh.
+Joint account holders share equal rights unless otherwise specified.
+Overdraft on savings accounts is not permitted.

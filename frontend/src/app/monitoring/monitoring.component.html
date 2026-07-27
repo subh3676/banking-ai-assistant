@@ -1,0 +1,63 @@
+<div class="monitoring">
+  <h2>Monitoring</h2>
+
+  @if (loading()) {
+    <mat-spinner diameter="48"></mat-spinner>
+  } @else if (data(); as d) {
+    <div class="metrics">
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>speed</mat-icon>
+          <div class="stat"><span class="value">{{ d.average_latency_ms | number:'1.0-0' }} ms</span><span class="label">Avg Latency</span></div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>token</mat-icon>
+          <div class="stat"><span class="value">{{ d.total_tokens | number }}</span><span class="label">Tokens Used</span></div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>query_stats</mat-icon>
+          <div class="stat"><span class="value">{{ d.request_count }}</span><span class="label">Requests</span></div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>error_outline</mat-icon>
+          <div class="stat"><span class="value">{{ d.error_count }}</span><span class="label">Errors</span></div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>attach_money</mat-icon>
+          <div class="stat"><span class="value">${{ d.total_cost_usd | number:'1.4-4' }}</span><span class="label">Total Cost</span></div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <h3>Trends</h3>
+    <div class="charts">
+      @for (key of ['latency', 'tokens', 'requests', 'errors', 'cost']; track key) {
+        @if (series()[key]?.length) {
+          <mat-card class="chart-card">
+            <mat-card-header><mat-card-title>{{ key | titlecase }}</mat-card-title></mat-card-header>
+            <mat-card-content>
+              <svg viewBox="0 0 200 40" class="spark">
+                <polyline fill="none" stroke="#0e7490" stroke-width="1.5" [attr.points]="sparkline(series()[key])" />
+              </svg>
+            </mat-card-content>
+          </mat-card>
+        }
+      }
+    </div>
+
+    <h3>Breakdown</h3>
+    <div class="metrics">
+      <mat-card><mat-card-content><div class="stat"><span class="value">{{ d.embedding_time_ms | number:'1.0-0' }} ms</span><span class="label">Embedding Time</span></div></mat-card-content></mat-card>
+      <mat-card><mat-card-content><div class="stat"><span class="value">{{ d.retrieval_time_ms | number:'1.0-0' }} ms</span><span class="label">Retrieval Time</span></div></mat-card-content></mat-card>
+      <mat-card><mat-card-content><div class="stat"><span class="value">{{ d.llm_generation_time_ms | number:'1.0-0' }} ms</span><span class="label">LLM Time</span></div></mat-card-content></mat-card>
+    </div>
+  }
+</div>

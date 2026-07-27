@@ -1,0 +1,63 @@
+<div class="dash">
+  @if (loading()) {
+    <mat-spinner diameter="48"></mat-spinner>
+  } @else {
+    <h2>Dashboard</h2>
+    <div class="cards">
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>query_stats</mat-icon>
+          <div class="stat">
+            <span class="value">{{ data()?.request_count }}</span>
+            <span class="label">Total Queries</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>speed</mat-icon>
+          <div class="stat">
+            <span class="value">{{ data()?.average_latency_ms | number:'1.0-0' }} ms</span>
+            <span class="label">Avg Latency</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>token</mat-icon>
+          <div class="stat">
+            <span class="value">{{ data()?.total_tokens | number }}</span>
+            <span class="label">Token Usage</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>find_in_page</mat-icon>
+          <div class="stat">
+            <span class="value">{{ data()?.policy_searches }}</span>
+            <span class="label">Policy Searches</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>error_outline</mat-icon>
+          <div class="stat">
+            <span class="value">{{ data()?.error_count }}</span>
+            <span class="label">Errors</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>attach_money</mat-icon>
+          <div class="stat">
+            <span class="value">${{ data()?.monthly_cost_usd | number:'1.4-4' }}</span>
+            <span class="label">Monthly Cost</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>

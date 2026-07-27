@@ -1,0 +1,2139 @@
+Gmail	Subhankar Mohanty <subhankar3676@gmail.com>
+(no subject)
+Mohanty, Subhankar <subhankar.mohanty@capgemini.com>	27 July 2026 at 11:57
+To: Subhankar Mohanty <subhankar3676@gmail.com>
+PROMPT START
+
+You are a Principal GenAI Architect, Senior Python Engineer, Senior Angular Architect, Cloud Architect, Security Architect, and DevOps Engineer.
+
+Build a complete enterprise-grade Banking AI Assistant from scratch.
+
+The application must be production-ready, modular, scalable, secure, and well-documented.
+
+PROJECT NAME
+Plain Text
+1
+Banking AI Assistant Platform
+2
+ 
+Show more lines
+BUSINESS GOAL
+
+Create an AI-powered Banking Assistant capable of:
+
+Answering banking policy questions using RAG.
+Retrieving information from PDF policy documents.
+Providing grounded answers with citations.
+Reducing hallucinations.
+Accessing live banking information through secure APIs.
+Performing tool-calling.
+Masking sensitive information.
+Providing observability and monitoring.
+Supporting CI/CD deployment.
+Passing security and compliance requirements.
+TECH STACK
+Backend
+
+Must use:
+
+Plain Text
+1
+Python 3.12
+2
+FastAPI 0.115+
+3
+Uvicorn 0.35+
+4
+Pydantic 2.x
+5
+SQLAlchemy 2.x
+6
+SQLite3
+7
+Alembic
+Show more lines
+AI Stack
+Plain Text
+1
+OpenAI SDK 1.x
+2
+LangChain 0.3+
+3
+LangChain Community
+4
+LangChain OpenAI
+5
+LangSmith
+6
+tiktoken
+Show more lines
+PDF & RAG
+Plain Text
+1
+pypdf
+2
+langchain-text-splitters
+Show more lines
+Vector Database
+
+Use:
+
+Plain Text
+1
+ChromaDB latest stable version
+Show more lines
+
+Reason:
+
+Plain Text
+1
+Works locally
+2
+No external setup
+3
+Supports embeddings
+4
+Perfect for SQLite-based projects
+Show more lines
+FRONTEND
+
+Use:
+
+Plain Text
+1
+Angular 20+
+2
+TypeScript latest
+3
+Angular Material latest
+4
+Angular Signals
+5
+RxJS
+Show more lines
+
+DO NOT use:
+
+Plain Text
+1
+Bootstrap
+2
+NgBootstrap
+3
+PrimeNG
+4
+Tailwind
+Show more lines
+
+Use Angular Material only.
+
+DATABASE
+
+Use:
+
+Plain Text
+1
+SQLite3
+Show more lines
+
+Database file:
+
+Plain Text
+1
+banking_ai.db
+Show more lines
+AUTHENTICATION
+
+Implement:
+
+Plain Text
+1
+JWT Authentication
+2
+Role Based Access
+3
+Refresh Token Flow
+4
+Password Hashing
+Show more lines
+
+Roles:
+
+Plain Text
+1
+ADMIN
+2
+EMPLOYEE
+3
+CUSTOMER
+4
+AUDITOR
+Show more lines
+MODULES
+
+Generate complete code for:
+
+Plain Text
+1
+src/
+2
+├── api/
+3
+├── auth/
+4
+├── users/
+5
+├── rag/
+6
+├── embeddings/
+7
+├── policies/
+8
+├── tools/
+9
+├── llm/
+10
+├── monitoring/
+11
+├── logs/
+12
+├── evaluation/
+13
+├── security/
+14
+├── database/
+15
+├── middleware/
+16
+├── config/
+17
+└── tests/
+Show more lines
+USECASE 1
+FOUNDATION RAG
+
+Implement complete ingestion pipeline.
+
+PDF Extraction
+
+Use:
+
+Python
+1
+from pypdf import PdfReader
+Show more lines
+
+Requirements:
+
+Extract every page.
+
+Example:
+
+Python
+1
+reader = PdfReader(pdf_path)
+2
+ 
+3
+for page in reader.pages:
+4
+text += page.extract_text()
+Show more lines
+
+Store:
+
+Plain Text
+1
+Document metadata
+2
+Page number
+3
+Version
+4
+Upload date
+Show more lines
+Chunking
+
+Mandatory package:
+
+Python
+1
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+Show more lines
+
+Configuration:
+
+Python
+1
+RecursiveCharacterTextSplitter(
+2
+chunk_size=1000,
+3
+chunk_overlap=200,
+4
+separators=[
+5
+"\n\n",
+6
+"\n",
+7
+". ",
+8
+" "
+9
+]
+10
+)
+Show more lines
+
+Store:
+
+Plain Text
+1
+Document ID
+2
+Chunk Number
+3
+Chunk Text
+4
+Page Number
+5
+``
+Show more lines
+Embeddings
+
+Use OpenAI.
+
+Model:
+
+Plain Text
+1
+text-embedding-3-small
+Show more lines
+
+Implementation:
+
+Python
+1
+client.embeddings.create(...)
+Show more lines
+
+Store embeddings in Chroma.
+
+Chroma Collection
+
+Schema:
+
+JSON
+1
+{
+2
+"chunk_id": "",
+3
+"document_name": "",
+4
+"document_type": "",
+5
+"page_number": 0,
+6
+"chunk_text": "",
+7
+"version": "",
+8
+"embedding": [],
+9
+"created_at": ""
+10
+}
+Show more lines
+Similarity Search
+
+Implement:
+
+Plain Text
+1
+Top K retrieval
+2
+Similarity Threshold
+3
+Metadata filtering
+Show more lines
+
+Configuration:
+
+Plain Text
+1
+Top K = 5
+2
+ 
+3
+Threshold = 0.75
+Show more lines
+Hallucination Prevention
+
+System prompt:
+
+Plain Text
+1
+Answer only from provided context.
+2
+ 
+3
+Never invent information.
+4
+ 
+5
+If answer does not exist in retrieved documents then say:
+6
+ 
+7
+"I could not find this information in official banking policy documents."
+Show more lines
+USECASE 2
+COMPLETE RAG PIPELINE
+
+Implement LangChain RAG.
+
+Workflow
+Plain Text
+1
+User Question
+2
+→ Query Embedding
+3
+→ Chroma Retrieval
+4
+→ Context Assembly
+5
+→ Prompt Creation
+6
+→ GPT Response
+7
+→ Citation Generation
+8
+→ Response
+Show more lines
+Citation Format
+
+Response example:
+
+JSON
+1
+{
+2
+"answer": "...",
+3
+"sources": [
+4
+{
+5
+"document": "Loan_Policy.pdf",
+6
+"page": 4
+7
+}
+8
+]
+9
+}
+Show more lines
+LangSmith
+
+Enable tracing.
+
+Use:
+
+Python
+1
+LANGSMITH_TRACING=true
+Show more lines
+
+Capture:
+
+Plain Text
+1
+Prompt
+2
+Retrieved Chunks
+3
+Latency
+4
+Cost
+5
+Token Usage
+6
+Errors
+Show more lines
+Prompt Injection Protection
+
+Reject prompts containing:
+
+Plain Text
+1
+ignore previous instructions
+2
+reveal system prompt
+3
+show secrets
+4
+forget rules
+5
+bypass restrictions
+Show more lines
+
+Create middleware.
+
+Weak Retrieval Fallback
+
+If:
+
+Plain Text
+1
+max similarity < 0.75
+Show more lines
+
+Return:
+
+JSON
+1
+{
+2
+"answer":"No reliable policy information found."
+3
+}
+Show more lines
+Evaluation Engine
+
+Calculate:
+
+Plain Text
+1
+Precision@K
+2
+Recall
+3
+Response Latency
+4
+Groundedness
+5
+Citation Validity
+6
+Hallucination Ratio
+Show more lines
+
+Store evaluation results.
+
+USECASE 3
+SECURE TOOL CALLING
+
+Create live banking tools.
+
+APIs
+
+Create:
+
+Plain Text
+1
+/api/accounts
+2
+/api/balance
+3
+/api/transactions
+4
+/api/loans
+5
+/api/cards
+Show more lines
+JWT Validation
+
+Use:
+
+Python
+1
+python-jose
+Show more lines
+
+Implement:
+
+Plain Text
+1
+Token Validation
+2
+Role Validation
+3
+Expiration Validation
+Show more lines
+Tool Calling
+
+Create tools:
+
+Python
+1
+get_account_balance
+2
+get_transactions
+3
+get_loan_details
+4
+get_credit_cards
+Show more lines
+
+Tool responses:
+
+JSON
+1
+{
+2
+"status":"success",
+3
+"data":{}
+4
+}
+Show more lines
+PII Masking
+
+Implement masking.
+
+Examples:
+
+Plain Text
+1
+1234567890123456
+2
+ 
+3
+becomes
+4
+ 
+5
+************3456
+Show more lines
+
+Mobile:
+
+Email:
+
+Plain Text
+1
+john.doe@gmail.com
+2
+ 
+3
+becomes
+4
+ 
+5
+j***@gmail.com
+Show more lines
+USECASE 4
+OBSERVABILITY
+
+Implement monitoring.
+
+Metrics
+
+Capture:
+
+Plain Text
+1
+Request Count
+2
+Error Count
+3
+Average Latency
+4
+Response Time
+5
+Embedding Time
+6
+Retrieval Time
+7
+LLM Generation Time
+8
+Token Usage
+9
+Cost Per Request
+Show more lines
+Logging
+
+Structured JSON logging.
+
+Format:
+
+JSON
+1
+{
+2
+"timestamp":"",
+3
+"user_id":"",
+4
+"query":"",
+5
+"latency":"",
+6
+"tokens":"",
+7
+"retrieval_score":""
+8
+}
+Show more lines
+Caching
+
+Implement:
+
+Plain Text
+1
+Redis Optional Layer
+2
+In-memory fallback
+Show more lines
+
+Cache:
+
+Cost Estimation
+
+Track:
+
+Plain Text
+1
+Embedding Cost
+2
+Input Tokens
+3
+Output Tokens
+4
+Monthly Cost
+Show more lines
+
+Include dashboard.
+
+USECASE 5
+COMPLETE SYSTEM
+
+Implement full integration.
+
+Workflow:
+
+Plain Text
+1
+Frontend
+2
+→ API Gateway
+3
+→ JWT Validation
+4
+→ Guardrails
+5
+→ RAG
+6
+→ Tool Calling
+7
+→ PII Masking
+8
+→ Response
+9
+→ Logging
+Show more lines
+Structured Logging
+
+Store:
+
+Plain Text
+1
+Audit Events
+2
+Authentication Events
+3
+Policy Queries
+4
+Tool Usage
+5
+System Errors
+Show more lines
+ANGULAR FRONTEND
+
+Create professional enterprise UI.
+
+Screens
+Login
+Plain Text
+1
+JWT Login
+2
+Forgot Password
+3
+Remember Me
+Show more lines
+Dashboard
+
+Cards:
+
+Plain Text
+1
+Total Queries
+2
+Latency
+3
+Token Usage
+4
+Policy Searches
+Show more lines
+Chat Interface
+
+Features:
+
+Plain Text
+1
+ChatGPT-like chat
+2
+Streaming responses
+3
+Citation panel
+4
+Copy answer
+5
+Clear conversation
+Show more lines
+Policy Upload
+
+Features:
+
+Plain Text
+1
+Upload PDF
+2
+Version Management
+3
+Document List
+4
+Status Tracking
+Show more lines
+User Management
+
+ADMIN only.
+
+Plain Text
+1
+Create User
+2
+Update User
+3
+Deactivate User
+4
+Role Assignment
+Show more lines
+Monitoring
+
+Charts:
+
+Plain Text
+1
+Tokens Used
+2
+Latency
+3
+Requests
+4
+Errors
+5
+Cost
+Show more lines
+
+Use Angular Material charts integration.
+
+Audit Logs
+
+Grid:
+
+Plain Text
+1
+Security Events
+2
+User Activity
+3
+Tool Calls
+4
+Errors
+Show more lines
+ANGULAR PROJECT STRUCTURE
+Plain Text
+1
+src/app
+2
+├── core
+3
+├── shared
+4
+├── auth
+5
+├── dashboard
+6
+├── chat
+7
+├── upload
+8
+├── monitoring
+9
+├── admin
+10
+├── audit
+11
+├── services
+12
+├── models
+13
+├── guards
+14
+└── interceptors
+Show more lines
+FASTAPI PROJECT STRUCTURE
+Plain Text
+1
+backend
+2
+├── app
+3
+│ ├── api
+4
+│ ├── auth
+5
+│ ├── rag
+6
+│ ├── tools
+7
+│ ├── services
+8
+│ ├── middleware
+9
+│ ├── monitoring
+10
+│ ├── database
+11
+│ ├── models
+12
+│ ├── schemas
+13
+│ ├── repositories
+14
+│ ├── security
+15
+│ └── utils
+16
+│
+17
+├── chroma_db
+18
+├── uploads
+19
+├── tests
+20
+├── alembic
+21
+└── requirements.txt
+Show more lines
+DATABASE TABLES
+
+Generate complete SQLAlchemy models.
+
+Tables:
+
+Plain Text
+1
+Users
+2
+Roles
+3
+Policies
+4
+DocumentVersions
+5
+Chunks
+6
+EmbeddingsMetadata
+7
+Conversations
+8
+Messages
+9
+AuditLogs
+10
+ToolExecutions
+11
+Evaluations
+12
+Metrics
+Show more lines
+REST APIs
+
+Generate OpenAPI documentation.
+
+Endpoints:
+
+Plain Text
+1
+POST /auth/login
+2
+POST /auth/register
+3
+ 
+4
+POST /documents/upload
+5
+GET /documents
+6
+ 
+7
+POST /chat/query
+8
+ 
+9
+GET /monitoring
+10
+ 
+11
+GET /audit
+12
+ 
+13
+GET /users
+14
+POST /users
+15
+PUT /users/{id}
+16
+DELETE /users/{id}
+Show more lines
+TESTING
+
+Generate:
+
+Plain Text
+1
+pytest
+2
+unit tests
+3
+integration tests
+4
+rag tests
+5
+security tests
+6
+api tests
+Show more lines
+
+Coverage:
+
+Plain Text
+1
+80%+
+Show more lines
+CI/CD
+
+Create GitHub Actions.
+
+Stages:
+
+Plain Text
+1
+Lint
+2
+Unit Tests
+3
+Security Scan
+4
+RAG Evaluation
+5
+Build
+6
+Deploy
+Show more lines
+SECURITY
+
+Implement:
+
+Plain Text
+1
+HTTPS
+2
+JWT
+3
+RBAC
+4
+Secrets Manager Pattern
+5
+Prompt Injection Detection
+6
+SQL Injection Protection
+7
+Rate Limiting
+8
+CORS
+9
+Input Validation
+10
+PII Masking
+11
+Audit Trail
+Show more lines
+DOCUMENTATION
+
+Generate:
+
+README
+
+Include:
+
+Plain Text
+1
+Setup
+2
+Run
+3
+Deployment
+4
+Architecture
+5
+API Guide
+6
+RAG Guide
+7
+Troubleshooting
+Show more lines
+Architecture Diagrams
+
+Generate Mermaid diagrams for:
+
+Plain Text
+1
+System Architecture
+2
+RAG Flow
+3
+Authentication Flow
+4
+Tool Calling Flow
+5
+CI/CD Flow
+Show more lines
+DELIVERABLES
+
+Generate complete production-ready source code including:
+
+Backend FastAPI application
+Angular Material frontend
+SQLite database integration
+Chroma vector database integration
+PDF ingestion system
+RecursiveChaefefefefefracterTextSplitter implementation
+OpenAI text-embedding-3-small implementation
+RAG workflow
+Citation generation
+LangSmith tracing
+JWT authentication
+Tool-calling framework
+PII masking
+Monitoring dashboard
+Audit logging
+Evaluation framework
+Unit and integration testing
+CI/CD pipeline
+Docker support
+Complete deploymewdwdPROMPT START
+You are a Principal GenAI Architect, Senior Python Engineer, Senior Angular Architect, Cloud Architect, Security Architect, and DevOps Engineer.
+Build a complete enterprise-grade Banking AI Assistant from scratch.
+The application must be production-ready, modular, scalable, secure, and well-documented.
+PROJECT NAME
+Plain Text
+1
+Banking AI Assistant Platform
+2
+ 
+Show more lines
+BUSINESS GOAL
+Create an AI-powered Banking Assistant capable of:
+
+    Answering banking policy questions using RAG.
+    Retrieving information from PDF policy documents.
+    Providing grounded answers with citations.
+    Reducing hallucinations.
+    Accessing live banking information through secure APIs.
+    Performing tool-calling.
+    Masking sensitive information.
+    Providing observability and monitoring.
+    Supporting CI/CD deployment.
+    Passing security and compliance requirements.
+
+TECH STACK
+Backend
+Must use:
+Plain Text
+1
+Python 3.12
+2
+FastAPI 0.115+
+3
+Uvicorn 0.35+
+4
+Pydantic 2.x
+5
+SQLAlchemy 2.x
+6
+SQLite3
+7
+Alembic
+Show more lines
+AI Stack
+Plain Text
+1
+OpenAI SDK 1.x
+2
+LangChain 0.3+
+3
+LangChain Community
+4
+LangChain OpenAI
+5
+LangSmith
+6
+tiktoken
+Show more lines
+PDF & RAG
+Plain Text
+1
+pypdf
+2
+langchain-text-splitters
+Show more lines
+Vector Database
+Use:
+Plain Text
+1
+ChromaDB latest stable version
+Show more lines
+Reason:
+Plain Text
+1
+Works locally
+2
+No external setup
+3
+Supports embeddings
+4
+Perfect for SQLite-based projects
+Show more lines
+FRONTEND
+Use:
+Plain Text
+1
+Angular 20+
+2
+TypeScript latest
+3
+Angular Material latest
+4
+Angular Signals
+5
+RxJS
+Show more lines
+DO NOT use:
+Plain Text
+1
+Bootstrap
+2
+NgBootstrap
+3
+PrimeNG
+4
+Tailwind
+Show more lines
+Use Angular Material only.
+DATABASE
+Use:
+Plain Text
+1
+SQLite3
+Show more lines
+Database file:
+Plain Text
+1
+banking_ai.db
+Show more lines
+AUTHENTICATION
+Implement:
+Plain Text
+1
+JWT Authentication
+2
+Role Based Access
+3
+Refresh Token Flow
+4
+Password Hashing
+Show more lines
+Roles:
+Plain Text
+1
+ADMIN
+2
+EMPLOYEE
+3
+CUSTOMER
+4
+AUDITOR
+Show more lines
+MODULES
+Generate complete code for:
+Plain Text
+1
+src/
+2
+├── api/
+3
+├── auth/
+4
+├── users/
+5
+├── rag/
+6
+├── embeddings/
+7
+├── policies/
+8
+├── tools/
+9
+├── llm/
+10
+├── monitoring/
+11
+├── logs/
+12
+├── evaluation/
+13
+├── security/
+14
+├── database/
+15
+├── middleware/
+16
+├── config/
+17
+└── tests/
+Show more lines
+USECASE 1
+FOUNDATION RAG
+Implement complete ingestion pipeline.
+PDF Extraction
+Use:
+Python
+1
+from pypdf import PdfReader
+Show more lines
+Requirements:
+Extract every page.
+Example:
+Python
+1
+reader = PdfReader(pdf_path)
+2
+ 
+3
+for page in reader.pages:
+4
+text += page.extract_text()
+Show more lines
+Store:
+Plain Text
+1
+Document metadata
+2
+Page number
+3
+Version
+4
+Upload date
+Show more lines
+Chunking
+Mandatory package:
+Python
+1
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+Show more lines
+Configuration:
+Python
+1
+RecursiveCharacterTextSplitter(
+2
+chunk_size=1000,
+3
+chunk_overlap=200,
+4
+separators=[
+5
+"\n\n",
+6
+"\n",
+7
+". ",
+8
+" "
+9
+]
+10
+)
+Show more lines
+Store:
+Plain Text
+1
+Document ID
+2
+Chunk Number
+3
+Chunk Text
+4
+Page Number
+5
+``
+Show more lines
+Embeddings
+Use OpenAI.
+Model:
+Plain Text
+1
+text-embedding-3-small
+Show more lines
+Implementation:
+Python
+1
+client.embeddings.create(...)
+Show more lines
+Store embeddings in Chroma.
+Chroma Collection
+Schema:
+JSON
+1
+{
+2
+"chunk_id": "",
+3
+"document_name": "",
+4
+"document_type": "",
+5
+"page_number": 0,
+6
+"chunk_text": "",
+7
+"version": "",
+8
+"embedding": [],
+9
+"created_at": ""
+10
+}
+Show more lines
+Similarity Search
+Implement:
+Plain Text
+1
+Top K retrieval
+2
+Similarity Threshold
+3
+Metadata filtering
+Show more lines
+Configuration:
+Plain Text
+1
+Top K = 5
+2
+ 
+3
+Threshold = 0.75
+Show more lines
+Hallucination Prevention
+System prompt:
+Plain Text
+1
+Answer only from provided context.
+2
+ 
+3
+Never invent information.
+4
+ 
+5
+If answer does not exist in retrieved documents then say:
+6
+ 
+7
+"I could not find this information in official banking policy documents."
+Show more lines
+USECASE 2
+COMPLETE RAG PIPELINE
+Implement LangChain RAG.
+Workflow
+Plain Text
+1
+User Question
+2
+→ Query Embedding
+3
+→ Chroma Retrieval
+4
+→ Context Assembly
+5
+→ Prompt Creation
+6
+→ GPT Response
+7
+→ Citation Generation
+8
+→ Response
+Show more lines
+Citation Format
+Response example:
+JSON
+1
+{
+2
+"answer": "...",
+3
+"sources": [
+4
+{
+5
+"document": "Loan_Policy.pdf",
+6
+"page": 4
+7
+}
+8
+]
+9
+}
+Show more lines
+LangSmith
+Enable tracing.
+Use:
+Python
+1
+LANGSMITH_TRACING=true
+Show more lines
+Capture:
+Plain Text
+1
+Prompt
+2
+Retrieved Chunks
+3
+Latency
+4
+Cost
+5
+Token Usage
+6
+Errors
+Show more lines
+Prompt Injection Protection
+Reject prompts containing:
+Plain Text
+1
+ignore previous instructions
+2
+reveal system prompt
+3
+show secrets
+4
+forget rules
+5
+bypass restrictions
+Show more lines
+Create middleware.
+Weak Retrieval Fallback
+If:
+Plain Text
+1
+max similarity < 0.75
+Show more lines
+Return:
+JSON
+1
+{
+2
+"answer":"No reliable policy information found."
+3
+}
+Show more lines
+Evaluation Engine
+Calculate:
+Plain Text
+1
+Precision@K
+2
+Recall
+3
+Response Latency
+4
+Groundedness
+5
+Citation Validity
+6
+Hallucination Ratio
+Show more lines
+Store evaluation results.
+USECASE 3
+SECURE TOOL CALLING
+Create live banking tools.
+APIs
+Create:
+Plain Text
+1
+/api/accounts
+2
+/api/balance
+3
+/api/transactions
+4
+/api/loans
+5
+/api/cards
+Show more lines
+JWT Validation
+Use:
+Python
+1
+python-jose
+Show more lines
+Implement:
+Plain Text
+1
+Token Validation
+2
+Role Validation
+3
+Expiration Validation
+Show more lines
+Tool Calling
+Create tools:
+Python
+1
+get_account_balance
+2
+get_transactions
+3
+get_loan_details
+4
+get_credit_cards
+Show more lines
+Tool responses:
+JSON
+1
+{
+2
+"status":"success",
+3
+"data":{}
+4
+}
+Show more lines
+PII Masking
+Implement masking.
+Examples:
+Plain Text
+1
+1234567890123456
+2
+ 
+3
+becomes
+4
+ 
+5
+************3456
+Show more lines
+Mobile:
+Email:
+Plain Text
+1
+john.doe@gmail.com
+2
+ 
+3
+becomes
+4
+ 
+5
+j***@gmail.com
+Show more lines
+USECASE 4
+OBSERVABILITY
+Implement monitoring.
+Metrics
+Capture:
+Plain Text
+1
+Request Count
+2
+Error Count
+3
+Average Latency
+4
+Response Time
+5
+Embedding Time
+6
+Retrieval Time
+7
+LLM Generation Time
+8
+Token Usage
+9
+Cost Per Request
+Show more lines
+Logging
+Structured JSON logging.
+Format:
+JSON
+1
+{
+2
+"timestamp":"",
+3
+"user_id":"",
+4
+"query":"",
+5
+"latency":"",
+6
+"tokens":"",
+7
+"retrieval_score":""
+8
+}
+Show more lines
+Caching
+Implement:
+Plain Text
+1
+Redis Optional Layer
+2
+In-memory fallback
+Show more lines
+Cache:
+Cost Estimation
+Track:
+Plain Text
+1
+Embedding Cost
+2
+Input Tokens
+3
+Output Tokens
+4
+Monthly Cost
+Show more lines
+Include dashboard.
+USECASE 5
+COMPLETE SYSTEM
+Implement full integration.
+Workflow:
+Plain Text
+1
+Frontend
+2
+→ API Gateway
+3
+→ JWT Validation
+4
+→ Guardrails
+5
+→ RAG
+6
+→ Tool Calling
+7
+→ PII Masking
+8
+→ Response
+9
+→ Logging
+Show more lines
+Structured Logging
+Store:
+Plain Text
+1
+Audit Events
+2
+Authentication Events
+3
+Policy Queries
+4
+Tool Usage
+5
+System Errors
+Show more lines
+ANGULAR FRONTEND
+Create professional enterprise UI.
+Screens
+Login
+Plain Text
+1
+JWT Login
+2
+Forgot Password
+3
+Remember Me
+Show more lines
+Dashboard
+Cards:
+Plain Text
+1
+Total Queries
+2
+Latency
+3
+Token Usage
+4
+Policy Searches
+Show more lines
+Chat Interface
+Features:
+Plain Text
+1
+ChatGPT-like chat
+2
+Streaming responses
+3
+Citation panel
+4
+Copy answer
+5
+Clear conversation
+Show more lines
+Policy Upload
+Features:
+Plain Text
+1
+Upload PDF
+2
+Version Management
+3
+Document List
+4
+Status Tracking
+Show more lines
+User Management
+ADMIN only.
+Plain Text
+1
+Create User
+2
+Update User
+3
+Deactivate User
+4
+Role Assignment
+Show more lines
+Monitoring
+Charts:
+Plain Text
+1
+Tokens Used
+2
+Latency
+3
+Requests
+4
+Errors
+5
+Cost
+Show more lines
+Use Angular Material charts integration.
+Audit Logs
+Grid:
+Plain Text
+1
+Security Events
+2
+User Activity
+3
+Tool Calls
+4
+Errors
+Show more lines
+ANGULAR PROJECT STRUCTURE
+Plain Text
+1
+src/app
+2
+├── core
+3
+├── shared
+4
+├── auth
+5
+├── dashboard
+6
+├── chat
+7
+├── upload
+8
+├── monitoring
+9
+├── admin
+10
+├── audit
+11
+├── services
+12
+├── models
+13
+├── guards
+14
+└── interceptors
+Show more lines
+FASTAPI PROJECT STRUCTURE
+Plain Text
+1
+backend
+2
+├── app
+3
+│ ├── api
+4
+│ ├── auth
+5
+│ ├── rag
+6
+│ ├── tools
+7
+│ ├── services
+8
+│ ├── middleware
+9
+│ ├── monitoring
+10
+│ ├── database
+11
+│ ├── models
+12
+│ ├── schemas
+13
+│ ├── repositories
+14
+│ ├── security
+15
+│ └── utils
+16
+│
+17
+├── chroma_db
+18
+├── uploads
+19
+├── tests
+20
+├── alembic
+21
+└── requirements.txt
+Show more lines
+DATABASE TABLES
+Generate complete SQLAlchemy models.
+Tables:
+Plain Text
+1
+Users
+2
+Roles
+3
+Policies
+4
+DocumentVersions
+5
+Chunks
+6
+EmbeddingsMetadata
+7
+Conversations
+8
+Messages
+9
+AuditLogs
+10
+ToolExecutions
+11
+Evaluations
+12
+Metrics
+Show more lines
+REST APIs
+Generate OpenAPI documentation.
+Endpoints:
+Plain Text
+1
+POST /auth/login
+2
+POST /auth/register
+3
+ 
+4
+POST /documents/upload
+5
+GET /documents
+6
+ 
+7
+POST /chat/query
+8
+ 
+9
+GET /monitoring
+10
+ 
+11
+GET /audit
+12
+ 
+13
+GET /users
+14
+POST /users
+15
+PUT /users/{id}
+16
+DELETE /users/{id}
+Show more lines
+TESTING
+Generate:
+Plain Text
+1
+pytest
+2
+unit tests
+3
+integration tests
+4
+rag tests
+5
+security tests
+6
+api tests
+Show more lines
+Coverage:
+Plain Text
+1
+80%+
+Show more lines
+CI/CD
+Create GitHub Actions.
+Stages:
+Plain Text
+1
+Lint
+2
+Unit Tests
+3
+Security Scan
+4
+RAG Evaluation
+5
+Build
+6
+Deploy
+Show more lines
+SECURITY
+Implement:
+Plain Text
+1
+HTTPS
+2
+JWT
+3
+RBAC
+4
+Secrets Manager Pattern
+5
+Prompt Injection Detection
+6
+SQL Injection Protection
+7
+Rate Limiting
+8
+CORS
+9
+Input Validation
+10
+PII Masking
+11
+Audit Trail
+Show more lines
+DOCUMENTATION
+Generate:
+README
+Include:
+Plain Text
+1
+Setup
+2
+Run
+3
+Deployment
+4
+Architecture
+5
+API Guide
+6
+RAG Guide
+7
+Troubleshooting
+Show more lines
+Architecture Diagrams
+Generate Mermaid diagrams for:
+Plain Text
+1
+System Architecture
+2
+RAG Flow
+3
+Authentication Flow
+4
+Tool Calling Flow
+5
+CI/CD Flow
+Show more lines
+DELIVERABLES
+Generate complete production-ready source code including:
+
+    Backend FastAPI application
+    Angular Material frontend
+    SQLite database integration
+    Chroma vector database integration
+    PDF ingestion system
+    RecursiveCharacterTextSplitter implementation
+    OpenAI text-embedding-3-small implementation
+    RAG workflow
+    Citation generation
+    LangSmith tracing
+    JWT authentication
+    Tool-calling framework
+    PII masking
+    Monitoring dashboard
+    Audit logging
+    Evaluation framework
+    Unit and integration testing
+    CI/CD pipeline
+    Complete deployment documentation
+
+Use clean architecture, SOLID principles, dependency injection, repository pattern, async FastAPI APIs, strict typing, comprehensive logging, and enterprise security best practices.
+PROMPT END
+This prompt is sufficiently detailed to generate the entire Banking RAG platform end-to-end with FastAPI + OpenAI + ChromaDB + SQLite + Angular Material while implementing all six use cases, LangSmith observability, secure tool calling, PII masking, monitoring, testing, and CI/CD.
+nt documentation
+
+Use clean architecture, SOLID principles, dependency injection, repository pattern, async FastAPI APIs, strict typing, comprehensive logging, and enterprise security best practices.
+Before creteing any code... create virtual env for python backend and if possible for frontend to avoid any version inferferance from global module versions and create a .env file for all the sensitive data and token all apikey used in the project
+Feel free to change any project directory stucture or any file changes...if required by the project
+PROMPT END
+
+This prompt is sufficiently detailed to generate the entire Banking RAG platform end-to-end with FastAPI + OpenAI + ChromaDB + SQLite + Angular Material while implementing all six use cases, LangSmith observability, secure tool calling, PII masking, monitoring, testing, and CI/CD.
+This message contains information that may be privileged or confidential and is the property of the Capgemini Group. It is intended only for the person to whom it is addressed. If you are not the intended recipient, you are not authorized to read, print, retain, copy, disseminate, distribute, or use this message or any part thereof. If you receive this message in error, please notify the sender immediately and delete all copies of this message.

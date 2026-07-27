@@ -1,0 +1,38 @@
+.dash {
+  h2 { margin-bottom: 1rem; font-weight: 500; }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+mat-card-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem !important;
+}
+
+mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  color: #0e7490;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.value {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: #64748b;
+}

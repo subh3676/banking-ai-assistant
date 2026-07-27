@@ -1,0 +1,9 @@
+INTERNET AND MOBILE BANKING POLICY — Version 1.0
+Two-factor authentication is mandatory for all fund transfers.
+Daily transfer limit for retail customers is 25000 USD.
+Single transaction limit without additional OTP is 2000 USD.
+Session timeout occurs after 10 minutes of inactivity.
+Password must be changed every 90 days.
+A maximum of 5 failed login attempts locks the account for 30 minutes.
+Customers must register devices before enabling mobile banking.
+Phishing or suspected fraud must be reported immediately via the hotline.

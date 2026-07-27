@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment
+.env
+*.pem
+
+# Database
+*.db
+*.db-journal
+banking_ai.db
+
+# Chroma / uploads
+backend/chroma_db/
+backend/uploads/
+chroma_db/
+uploads/
+
+# Node / Angular
+node_modules/
+frontend/dist/
+frontend/.angular/
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Docker
+*.tar
+
+# Secrets
+secrets/
+

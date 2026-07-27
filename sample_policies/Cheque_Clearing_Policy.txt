@@ -1,0 +1,8 @@
+CHEQUE CLEARING AND COLLECTION POLICY — Version 1.0
+Local cheques are typically cleared within 1 to 2 working days.
+Outstation cheques may take up to 7 working days.
+Cheque return charges are 15 USD per instrument.
+Stop payment instructions require written or authenticated digital request.
+Stop payment fee is 10 USD per cheque leaf.
+Post-dated cheques are accepted but presented only on the stated date.
+Customers are notified of returned cheques within 1 working day.

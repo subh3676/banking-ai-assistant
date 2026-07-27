@@ -1,0 +1,10 @@
+KYC AND AML COMPLIANCE POLICY — Version 1.2
+All customers must complete KYC before account activation.
+Accepted identity proofs: passport, national ID, or driving license.
+Address proof must be dated within the last 3 months.
+Enhanced due diligence applies to transactions above 10000 USD.
+Suspicious transactions must be reported within 24 hours to Compliance.
+Politically exposed persons (PEPs) require senior management approval.
+Customer risk profiles are reviewed at least once every 12 months.
+Accounts with incomplete KYC are restricted to a balance of 500 USD.
+Records of KYC documents are retained for a minimum of 7 years.

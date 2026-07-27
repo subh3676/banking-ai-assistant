@@ -1,0 +1,38 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav [opened]="opened()" mode="side" class="side">
+    <div class="side-brand">
+      <mat-icon>account_balance</mat-icon>
+      <div>
+        <strong>BankAI</strong>
+        <small>Assistant Platform</small>
+      </div>
+    </div>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active"><mat-icon matListItemIcon>dashboard</mat-icon><span matListItemTitle>Dashboard</span></a>
+      <a mat-list-item routerLink="/chat" routerLinkActive="active"><mat-icon matListItemIcon>chat</mat-icon><span matListItemTitle>Chat</span></a>
+      @if (auth.hasRole('ADMIN', 'EMPLOYEE')) {
+        <a mat-list-item routerLink="/upload" routerLinkActive="active"><mat-icon matListItemIcon>upload_file</mat-icon><span matListItemTitle>Policies</span></a>
+        <a mat-list-item routerLink="/monitoring" routerLinkActive="active"><mat-icon matListItemIcon>monitoring</mat-icon><span matListItemTitle>Monitoring</span></a>
+      }
+      @if (auth.hasRole('ADMIN')) {
+        <a mat-list-item routerLink="/admin" routerLinkActive="active"><mat-icon matListItemIcon>group</mat-icon><span matListItemTitle>Users</span></a>
+      }
+      @if (auth.hasRole('ADMIN', 'AUDITOR')) {
+        <a mat-list-item routerLink="/audit" routerLinkActive="active"><mat-icon matListItemIcon>policy</mat-icon><span matListItemTitle>Audit</span></a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="top">
+      <button mat-icon-button (click)="opened.set(!opened())"><mat-icon>menu</mat-icon></button>
+      <span class="title">Banking AI Assistant</span>
+      <span class="spacer"></span>
+      <span class="user">{{ auth.currentUser()?.full_name || auth.role() }}</span>
+      <button mat-button (click)="auth.logout()">Logout</button>
+    </mat-toolbar>
+    <main class="content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

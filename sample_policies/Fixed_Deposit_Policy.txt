@@ -1,0 +1,9 @@
+FIXED DEPOSIT POLICY — Version 1.0
+Minimum deposit amount is 500 USD.
+Tenures range from 7 days to 10 years.
+Premature withdrawal attracts a penalty of 1 percent on the applicable rate.
+Interest may be paid monthly, quarterly, or at maturity.
+Auto-renewal is enabled by default unless the customer opts out.
+Senior citizens receive an additional 0.5 percent interest.
+Tax is deducted at source as per applicable regulations.
+Nomination facility is available for all fixed deposits.

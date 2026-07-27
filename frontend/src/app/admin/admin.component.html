@@ -1,0 +1,70 @@
+<div class="admin">
+  <div class="header">
+    <h2>User Management</h2>
+    <button mat-flat-button color="primary" (click)="openCreate()"><mat-icon>person_add</mat-icon> Create User</button>
+  </div>
+
+  @if (showForm()) {
+    <mat-card class="user-form">
+      <mat-card-header><mat-card-title>{{ editMode() ? 'Edit User' : 'Create User' }}</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="form.email" [disabled]="editMode()" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Full Name</mat-label>
+          <input matInput [(ngModel)]="form.full_name" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" [(ngModel)]="form.password" [placeholder]="editMode() ? 'Leave blank to keep' : ''" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Role</mat-label>
+          <mat-select [(ngModel)]="form.role">
+            @for (r of roles; track r) { <mat-option [value]="r">{{ r }}</mat-option> }
+          </mat-select>
+        </mat-form-field>
+        <mat-slide-toggle [(ngModel)]="form.is_active">Active</mat-slide-toggle>
+        <div class="form-actions">
+          <button mat-flat-button color="primary" (click)="save()">{{ editMode() ? 'Update' : 'Create' }}</button>
+          <button mat-button (click)="showForm.set(false)">Cancel</button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <table mat-table [dataSource]="users()" class="mat-elevation-z1">
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let u">{{ u.email }}</td>
+    </ng-container>
+    <ng-container matColumnDef="full_name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let u">{{ u.full_name }}</td>
+    </ng-container>
+    <ng-container matColumnDef="role">
+      <th mat-header-cell *matHeaderCellDef>Role</th>
+      <td mat-cell *matCellDef="let u"><mat-chip>{{ u.role }}</mat-chip></td>
+    </ng-container>
+    <ng-container matColumnDef="is_active">
+      <th mat-header-cell *matHeaderCellDef>Active</th>
+      <td mat-cell *matCellDef="let u">{{ u.is_active ? 'Yes' : 'No' }}</td>
+    </ng-container>
+    <ng-container matColumnDef="created_at">
+      <th mat-header-cell *matHeaderCellDef>Created</th>
+      <td mat-cell *matCellDef="let u">{{ u.created_at | date:'short' }}</td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let u">
+        <button mat-icon-button (click)="openEdit(u)"><mat-icon>edit</mat-icon></button>
+        <button mat-icon-button color="warn" (click)="deactivate(u)"><mat-icon>person_off</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+  </table>
+</div>

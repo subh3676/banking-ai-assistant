@@ -1,0 +1,50 @@
+<div class="audit">
+  <div class="header">
+    <h2>Audit Logs</h2>
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="selectedCategory" (selectionChange)="filterChanged()">
+        <mat-option value="">All</mat-option>
+        @for (c of categories; track c) {
+          @if (c) { <mat-option [value]="c">{{ c | titlecase }}</mat-option> }
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <table mat-table [dataSource]="logs()" class="mat-elevation-z1">
+    <ng-container matColumnDef="event_type">
+      <th mat-header-cell *matHeaderCellDef>Event</th>
+      <td mat-cell *matCellDef="let l">{{ l.event_type }}</td>
+    </ng-container>
+    <ng-container matColumnDef="event_category">
+      <th mat-header-cell *matHeaderCellDef>Category</th>
+      <td mat-cell *matCellDef="let l"><mat-chip>{{ l.event_category }}</mat-chip></td>
+    </ng-container>
+    <ng-container matColumnDef="details">
+      <th mat-header-cell *matHeaderCellDef>Details</th>
+      <td mat-cell *matCellDef="let l" class="details-cell">{{ l.details }}</td>
+    </ng-container>
+    <ng-container matColumnDef="user_id">
+      <th mat-header-cell *matHeaderCellDef>User ID</th>
+      <td mat-cell *matCellDef="let l">{{ l.user_id ?? '-' }}</td>
+    </ng-container>
+    <ng-container matColumnDef="success">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let l">
+        <mat-icon [style.color]="l.success ? '#16a34a' : '#dc2626'">{{ l.success ? 'check_circle' : 'cancel' }}</mat-icon>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="created_at">
+      <th mat-header-cell *matHeaderCellDef>Time</th>
+      <td mat-cell *matCellDef="let l">{{ l.created_at | date:'medium' }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+  </table>
+
+  @if (!logs().length) {
+    <p class="empty">No audit logs found.</p>
+  }
+</div>
